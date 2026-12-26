@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Es Teler Creamy: menu, harga, dan lokasi</title>
+  <meta name="description" content="Lihat menu dan harga Es Teler Creamy, lalu pesan lewat WhatsApp.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- CONTOH: hapus baris ini setelah semua data diganti dengan yang asli -->
+  <p class="pita-contoh">PEMBUAT WEBSITE INI PERLU MARLONG ISI 20 JIKA INGIN DIGUNAKAN SEBAGAI TUGAS</p>
+  <p class="pita-contoh">Data contoh. Menu, harga, bahan, jam buka, dan cerita di halaman ini belum asli.</p>
+
+  <header class="kepala">
+    <p class="nama-usaha">Es Teler Creamy</p>
+    <nav aria-label="Navigasi utama">
+      <a class="khusus-laptop" href="#beranda">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a class="khusus-laptop" href="#tentang">Tentang</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1. Pembuka: gelas besar, bahan-bahannya melayang di sekitarnya -->
+    <section class="pembuka" id="beranda">
+      <div class="pembuka-teks">
+        <h1>Es Teler Creamy</h1>
+        <p>Es teler dan aneka minuman es dari lapak tenda biru, bisa dipesan lewat WhatsApp.</p>
+        <a class="tombol" href="#menu">Lihat menu</a>
+      </div>
+      <!-- CONTOH: ilustrasi, ganti dengan foto es teler asli yang sudah dihapus latarnya -->
+      <div class="pembuka-gambar">
+        <img class="gelas-besar" src="images/contoh-es-teler.svg" width="640" height="860" fetchpriority="high"
+             alt="Segelas es teler berisi alpukat, nangka, kelapa muda, dan mutiara">
+        <img class="melayang p1" src="images/kelapa.svg" width="400" height="400" alt="">
+        <img class="melayang p2" src="images/alpukat.svg" width="400" height="400" alt="">
+        <img class="melayang p3" src="images/nangka.svg" width="400" height="400" alt="">
+        <img class="melayang p4" src="images/es-batu.svg" width="400" height="400" alt="">
+        <img class="melayang p5" src="images/mutiara.svg" width="400" height="400" alt="">
+      </div>
+    </section>
+
+    <!-- 2. Isi segelas -->
+    <!-- CONTOH: sesuaikan dengan isi es teler yang asli -->
+    <section class="isi-gelas" aria-labelledby="judul-isi">
+      <h2 id="judul-isi">Isi segelasnya</h2>
+      <ul>
+        <li><img src="images/alpukat.svg" width="400" height="400" alt="">Alpukat</li>
+        <li><img src="images/nangka.svg" width="400" height="400" alt="">Nangka</li>
+        <li><img src="images/kelapa.svg" width="400" height="400" alt="">Kelapa muda</li>
+        <li><img src="images/mutiara.svg" width="400" height="400" alt="">Mutiara</li>
+      </ul>
+    </section>
+
+    <!-- 3. Menu: daftarnya diisi oleh script.js -->
+    <section class="menu" id="menu">
+      <h2>Menu</h2>
+      <ul class="daftar-menu" id="daftar-menu"></ul>
+      <p>Di lapak juga ada minuman botol, camilan, dan tisu.</p>
+      <img class="melayang p6" src="images/es-batu.svg" width="400" height="400" alt="">
+    </section>
+
+    <!-- 4. Bilah pesanan: tersembunyi (hidden) sampai ada pesanan. Isi dan link-nya diatur script.js -->
+    <section class="bilah-pesanan" id="bilah-pesanan" aria-label="Pesanan" hidden>
+      <p class="ringkasan" aria-live="polite">
+        <span id="jumlah-item">0 item</span>
+        <span id="total-harga">Rp0</span>
+      </p>
+      <a class="tombol-pesan" id="tombol-pesan" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+    </section>
+
+    <!-- 5. Tentang -->
+    <section class="tentang" id="tentang">
+      <div class="tentang-gambar">
+        <img src="images/contoh-es-cincau.svg" width="640" height="860" alt="">
+        <img src="images/contoh-es-jeruk.svg" width="640" height="860" alt="">
+        <img src="images/contoh-es-teler.svg" width="640" height="860" alt="Tiga gelas minuman es: es cincau, es teler, dan es jeruk">
+      </div>
+      <div class="tentang-teks">
+        <h2>Tentang</h2>
+        <!-- CONTOH: ganti dengan cerita pemilik yang asli -->
+        <p>Es Teler Creamy dijalankan oleh Bu Contoh sejak 2023. Kuahnya dibuat dari santan dan susu, jadi lebih kental.</p>
+        <ul class="centang">
+          <li>Santan dimasak setiap pagi</li>
+          <li>Setiap gelas diracik setelah dipesan</li>
+          <li>Bisa bayar tunai atau pakai QRIS</li>
+        </ul>
+      </div>
+      <img class="melayang p7" src="images/alpukat.svg" width="400" height="400" alt="">
+    </section>
+
+    <!-- 6. Lokasi -->
+    <section class="lokasi" id="lokasi">
+      <h2>Lokasi dan jam buka</h2>
+      <div class="kartu-lokasi">
+        <div class="kartu">
+          <h3>Jam buka</h3>
+          <!-- CONTOH: jam buka -->
+          <dl>
+            <div><dt>Senin sampai Jumat</dt><dd>10.00–17.00</dd></div>
+            <div><dt>Sabtu</dt><dd>10.00–17.00</dd></div>
+            <div><dt>Minggu</dt><dd>Tutup</dd></div>
+          </dl>
+        </div>
+        <div class="kartu kartu-tanya">
+          <div>
+            <h3>Tanya lewat WhatsApp</h3>
+            <!-- Nomornya diambil dari NOMOR_WA di script.js -->
+            <p>Nomor: <strong id="nomor-wa"></strong></p>
+            <a class="tombol" id="tombol-tanya" target="_blank" rel="noopener">Mulai chat</a>
+          </div>
+          <img src="images/contoh-es-jeruk.svg" width="640" height="860" alt="">
+        </div>
+        <div class="kartu kartu-alamat">
+          <h3>Cari tenda biru ini</h3>
+          <img class="foto-lapak" src="images/lapak.jpg" width="1600" height="900"
+               alt="Lapak Es Teler Creamy di pinggir jalan, dengan tenda biru dan spanduk biru bertulisan pink">
+          <p>Jl. Bandara Supadio, Limbung, Kec. Sungai Raya, Kabupaten Kubu Raya, Kalimantan Barat 78391</p>
+          <a class="tombol" href="https://www.google.com/maps/place/Jl.+Bandara+Supadio,+Limbung,+Kec.+Sungai+Raya,+Kabupaten+Kubu+Raya,+Kalimantan+Barat+78391/@-0.1447661,109.4054732,17z/data=!3m1!4b1!4m6!3m5!1s0x2e1d4fd9232902b9:0x8b9df5d041be8d87!8m2!3d-0.1447661!4d109.4080481!16s%2Fg%2F12xq0n6d1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Kaki halaman -->
+  <footer class="kaki">
+    <p class="nama-usaha">Es Teler Creamy</p>
+    <!-- CONTOH: nama dan mata kuliah -->
+    <p>Website ini dibuat untuk tugas kuliah. Nama Mahasiswa, Mata Kuliah Contoh.</p>
+  </footer>
+
+</body>
+</html>

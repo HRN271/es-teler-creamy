@@ -1,0 +1,748 @@
+/* ===== WARNA, diambil dari spanduk lapak ===== */
+
+:root {
+  --pink: #C2187A;       /* nama usaha, harga, dan tombol pesan */
+  --pink-muda: #FDEBF3;
+  --biru: #1A7AA8;       /* latar pembuka dan kaki halaman */
+  --biru-muda: #E6F4FA;
+  --kuning: #F4EFA6;     /* bingkai lingkaran di spanduk */
+  --teks: #12303F;
+  --putih: #FFFFFF;
+
+  --huruf-judul: "Knewave", "Arial Black", sans-serif; /* mirip huruf di spanduk */
+  --huruf-isi: system-ui, sans-serif;
+}
+
+
+/* ===== DASAR ===== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px; /* supaya judul bagian tidak tertutup kepala halaman */
+}
+
+body {
+  font-family: var(--huruf-isi);
+  font-size: 1.125rem; /* 18px, supaya terbaca di proyektor */
+  line-height: 1.55;
+  color: var(--teks);
+  background: var(--putih);
+}
+
+main {
+  overflow-x: clip; /* gambar yang melayang boleh keluar tepi tanpa membuat halaman bergeser */
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Jarak kiri-kanan 20px di HP. Di layar lebar, isi ditahan selebar 1160px di tengah. */
+.kepala,
+.pembuka,
+.isi-gelas,
+.menu,
+.bilah-pesanan,
+.tentang,
+.lokasi,
+.kaki {
+  padding-inline: max(20px, calc((100% - 1160px) / 2));
+}
+
+h2 {
+  font-family: var(--huruf-judul);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1.15;
+  color: var(--pink);
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teks);
+  outline-offset: 3px;
+}
+
+.pembuka :focus-visible {
+  outline-color: var(--putih);
+}
+
+
+/* ===== TOMBOL ===== */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.tombol,
+.tombol-pesan {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--putih);
+  background: var(--biru);
+  transition: transform .2s, background .2s;
+}
+
+.tombol:hover,
+.tombol-pesan:hover {
+  background: var(--teks);
+  transform: translateY(-3px);
+}
+
+.tombol:active,
+.tombol-pesan:active,
+button:active:enabled {
+  transform: translateY(1px);
+}
+
+.pembuka .tombol {
+  color: var(--biru);
+  background: var(--putih);
+}
+
+.pembuka .tombol:hover {
+  color: var(--putih);
+  background: var(--teks);
+}
+
+/* Pink hanya untuk tombol pesan, supaya paling menonjol */
+.tombol-pesan {
+  background: var(--pink);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+
+/* ===== KEPALA HALAMAN, menempel di atas ===== */
+
+/* CONTOH: baris pemberitahuan data contoh, hapus bersama barisnya di index.html */
+.pita-contoh {
+  padding: 6px 20px;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--putih);
+  background: var(--teks);
+}
+
+.kepala {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  background: var(--putih);
+}
+
+.nama-usaha {
+  font-family: var(--huruf-judul);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--pink);
+}
+
+.kepala nav {
+  display: flex;
+}
+
+.kepala nav a {
+  padding: 10px 8px;
+  font-weight: 700;
+  color: var(--teks);
+  text-decoration: none;
+}
+
+/* Garis bawah memanjang dari kiri saat disentuh */
+.kepala nav a::after {
+  content: "";
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s;
+}
+
+.kepala nav a:hover::after,
+.kepala nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.khusus-laptop {
+  display: none;
+}
+
+
+/* ===== GAMBAR MELAYANG ===== */
+
+.melayang {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  animation: melayang var(--lama, 5s) ease-in-out infinite alternate;
+}
+
+@keyframes melayang {
+  from { transform: translateY(-9px) rotate(var(--miring, 0deg)); }
+  to   { transform: translateY(13px) rotate(calc(var(--miring, 0deg) + 9deg)); }
+}
+
+
+/* ===== 1. PEMBUKA ===== */
+
+.pembuka {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding-top: 104px;
+  color: var(--putih);
+  background: var(--biru);
+}
+
+/* Susu menetes dari kepala halaman */
+.pembuka::before,
+.kaki::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 100px;
+  background: url("images/tetesan-putih.svg") repeat-x left top / 900px 100px;
+}
+
+/* Meniru tulisan di spanduk: pink, garis tepi putih, sedikit miring */
+.pembuka h1 {
+  font-family: var(--huruf-judul);
+  font-weight: 400;
+  font-size: clamp(3.9rem, 20vw, 7rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--pink);
+  -webkit-text-stroke: .15em var(--putih);
+  paint-order: stroke fill; /* garis tepi digambar di belakang huruf */
+  transform: rotate(-3deg);
+  margin-bottom: 26px;
+}
+
+.pembuka-teks {
+  position: relative;
+  z-index: 2;
+}
+
+.pembuka-teks p {
+  max-width: 27em;
+  margin-bottom: 26px;
+}
+
+.pembuka-gambar {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 10px auto -64px; /* gelasnya turun melewati batas bagian */
+}
+
+/* Cahaya di belakang gelas */
+.pembuka-gambar::before {
+  content: "";
+  position: absolute;
+  inset: -4% -34%;
+  background: radial-gradient(closest-side, #FFFFFF 0, #FFDDEB 36%, rgb(158 216 239 / .7) 64%, rgb(158 216 239 / 0) 100%);
+}
+
+.gelas-besar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.p1 { width: 31%; left: -14%; top: 17%; --lama: 1.5s; --miring: -12deg; }
+.p2 { width: 36%; left: -19%; bottom: 13%; --lama: 1.7s; --miring: -8deg; }
+.p3 { width: 33%; right: -15%; top: 36%; --lama: 1.2s; --miring: 6deg; }
+.p4 { width: 24%; right: -10%; bottom: 13%; --lama: 1.8s; --miring: 10deg; }
+.p5 { width: 21%; right: -6%; top: 9%; --lama: 1.9s; --miring: 0deg; }
+
+
+/* ===== 2. ISI SEGELAS ===== */
+
+.isi-gelas {
+  padding-block: 124px 72px;
+  text-align: center;
+}
+
+.isi-gelas ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 16px;
+  margin-top: 36px;
+}
+
+.isi-gelas li {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.isi-gelas img {
+  display: block;
+  width: min(100%, 176px);
+  height: auto;
+  margin: 0 auto 10px;
+  transition: transform .35s cubic-bezier(.3, 1.6, .6, 1);
+}
+
+.isi-gelas li:hover img {
+  transform: translateY(-10px) rotate(-8deg) scale(1.08);
+}
+
+
+/* ===== 3. MENU ===== */
+
+.menu {
+  position: relative;
+  padding-block: 72px 88px;
+  text-align: center;
+  background: var(--pink-muda);
+}
+
+.daftar-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px 14px;
+  margin-block: 92px 36px;
+}
+
+.item-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 6px;
+  border-radius: 24px;
+  background: var(--putih);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.item-menu:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgb(194 24 122 / .16);
+}
+
+/* Panggung: lingkaran berbingkai kuning seperti di spanduk. Gelasnya keluar dari atas kartu. */
+.panggung {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-top: -8px;
+  border: 5px solid var(--kuning);
+  border-radius: 50%;
+  background: #BFE3F2;
+}
+
+.item-menu:nth-child(3n + 2) .panggung { background: #FFE9A8; }
+.item-menu:nth-child(3n) .panggung { background: #F9BFD9; }
+
+.panggung img {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  height: 168px;
+  width: auto;
+  translate: -50% 0;
+  transform-origin: 50% 90%;
+  transition: transform .35s cubic-bezier(.3, 1.6, .6, 1);
+}
+
+.item-menu:hover .panggung img {
+  transform: rotate(-6deg) scale(1.07);
+}
+
+.item-menu h3 {
+  font-size: 1.125rem;
+  margin-top: 4px;
+}
+
+.harga {
+  margin-top: auto;
+  padding: 3px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--pink);
+  background: var(--pink-muda);
+}
+
+.atur-jumlah {
+  display: flex;
+  align-items: center;
+}
+
+.atur-jumlah button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--putih);
+  background: var(--biru);
+  border: 0;
+  border-radius: 50%;
+  transition: background .2s;
+}
+
+.atur-jumlah button:hover:enabled {
+  background: var(--teks);
+}
+
+.jumlah {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.p6 { width: 92px; right: 5%; bottom: -46px; z-index: 1; --miring: -10deg; }
+
+
+/* ===== 4. BILAH PESANAN ===== */
+
+/* Menempel di bawah layar, satu baris: ringkasan di kiri, tombol di kanan */
+.bilah-pesanan {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  background: var(--putih);
+  border-top: 3px solid var(--pink);
+  animation: naik .35s ease-out;
+}
+
+@keyframes naik {
+  from { transform: translateY(100%); }
+}
+
+/* Belum ada pesanan */
+.bilah-pesanan[hidden] {
+  display: none;
+}
+
+/* Jumlah item di atas, total harga di bawahnya */
+.ringkasan {
+  display: grid;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+#total-harga {
+  font-weight: 700;
+}
+
+.bilah-pesanan .tombol-pesan {
+  padding: 11px 14px;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Selama bilah tampil, beri ruang di bawah supaya kaki halaman tidak tertutup */
+body:has(.bilah-pesanan:not([hidden])) .kaki {
+  padding-bottom: 7.5rem;
+}
+
+/* Tombol yang dipilih dengan Tab juga tidak bersembunyi di balik bilah */
+html:has(.bilah-pesanan:not([hidden])) {
+  scroll-padding-bottom: 6.5rem;
+}
+
+
+/* ===== 5. TENTANG ===== */
+
+.tentang {
+  position: relative;
+  display: grid;
+  gap: 32px;
+  padding-block: 88px;
+}
+
+/* Tiga gelas berjajar, yang tengah paling depan */
+.tentang-gambar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tentang-gambar img {
+  width: 33%;
+  height: auto;
+}
+
+.tentang-gambar img:nth-child(1) { transform: rotate(-6deg); }
+.tentang-gambar img:nth-child(2) { transform: rotate(6deg); order: 3; }
+.tentang-gambar img:nth-child(3) { width: 44%; margin-inline: -7%; z-index: 1; }
+
+.tentang-teks p {
+  max-width: 32em;
+  margin-block: 16px 22px;
+}
+
+.centang li {
+  position: relative;
+  padding-left: 42px;
+  margin-bottom: 14px;
+}
+
+.centang li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.p7 { width: 96px; left: 4%; bottom: -44px; z-index: 1; --lama: 5.8s; --miring: 14deg; }
+
+
+/* ===== 6. LOKASI ===== */
+
+.lokasi {
+  padding-block: 88px 72px;
+  background: var(--biru-muda);
+}
+
+.lokasi h2 {
+  text-align: center;
+}
+
+.kartu-lokasi {
+  display: grid;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.kartu {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--putih);
+}
+
+.kartu h3 {
+  margin-bottom: 14px;
+}
+
+.kartu dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 9px;
+  border-top: 1px solid var(--biru-muda);
+}
+
+.kartu dd {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--pink);
+}
+
+.kartu p {
+  margin-bottom: 18px;
+}
+
+/* Gelasnya keluar dari atas kartu, sama seperti di menu */
+.kartu-tanya {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kartu-tanya img {
+  width: 92px;
+  height: auto;
+  margin-top: -40px;
+}
+
+/* Foto dipotong 4:3 dari tengah, jadi spanduk lapak sebelah tidak terlihat */
+.foto-lapak {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+
+/* ===== 7. KAKI HALAMAN ===== */
+
+.kaki {
+  position: relative;
+  padding-block: 128px 40px;
+  color: var(--putih);
+  background: var(--biru);
+}
+
+.kaki::before {
+  background-image: url("images/tetesan-biru.svg");
+}
+
+.kaki .nama-usaha {
+  font-size: 2rem;
+  color: var(--putih); /* pink di atas biru sulit dibaca tanpa garis tepi */
+  margin-bottom: 8px;
+}
+
+
+/* ===== HP YANG SANGAT SEMPIT ===== */
+
+@media (max-width: 359px) {
+  .kepala .nama-usaha {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* ===== TABLET DAN LAPTOP ===== */
+
+@media (min-width: 640px) {
+  .isi-gelas ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .daftar-menu {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 104px 24px;
+    margin-top: 128px;
+  }
+
+  .item-menu {
+    padding: 20px;
+  }
+
+  .panggung {
+    width: 178px;
+    height: 178px;
+  }
+
+  .panggung img {
+    height: 262px;
+  }
+
+  .item-menu h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .khusus-laptop {
+    display: inline-block;
+  }
+
+  .kepala nav {
+    gap: 16px;
+  }
+
+  .nama-usaha {
+    font-size: 1.75rem;
+  }
+
+  .pembuka {
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+    gap: 40px;
+    padding-top: 88px;
+  }
+
+  .pembuka::before,
+  .kaki::before {
+    height: 112px;
+    background-size: 1008px 112px;
+  }
+
+  .pembuka h1 {
+    font-size: clamp(5.4rem, 9.6vw, 8.25rem);
+    margin-bottom: 34px;
+  }
+
+  .pembuka-teks p {
+    font-size: 1.25rem;
+  }
+
+  .pembuka-gambar {
+    width: min(100%, 420px);
+    margin-block: 0 -84px;
+  }
+
+  .tentang {
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 64px;
+    padding-block: 120px;
+  }
+
+  .kartu-lokasi {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .kartu-tanya img {
+    width: 168px;
+    margin-top: -64px;
+  }
+
+  .kartu {
+    padding: 32px;
+  }
+
+  .kartu-alamat {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .p6 { width: 150px; right: 7%; bottom: -74px; }
+  .p7 { width: 150px; left: 46%; bottom: -70px; }
+
+  .bilah-pesanan .tombol-pesan {
+    padding-inline: 26px;
+    font-size: 1.125rem;
+  }
+}
+
+
+/* Pengunjung yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
